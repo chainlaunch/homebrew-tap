@@ -22,7 +22,17 @@ class Chainlaunch < Formula
   end
 
   def install
-    bin.install "chainlaunch"
+    if OS.mac?
+      if Hardware::CPU.arm?
+        bin.install "chainlaunch-darwin-arm64" => "chainlaunch"
+      else
+        bin.install "chainlaunch-darwin-amd64" => "chainlaunch"
+      end
+    elsif OS.linux?
+      if Hardware::CPU.intel?
+        bin.install "chainlaunch-linux-amd64" => "chainlaunch"
+      end
+    end
   end
 
   test do
